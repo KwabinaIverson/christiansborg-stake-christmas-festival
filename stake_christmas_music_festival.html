@@ -1,0 +1,1873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#D11239" />
+  <title>Stake Christmas Music Festival | Light the World</title>
+  <meta name="description" content="We remind members that the Stake Christmas Music Festival will be held on Sunday, December 20, 2026, at 5:00 PM at the Stake center. 57 Independence Avenue, North Ridge, PMB CT 209, Accra." />
+
+  <!-- Open Graph Metadata for WhatsApp & Social Link Previews -->
+  <meta property="og:title" content="Stake Christmas Music Festival — Sunday, December 20, 2026" />
+  <meta property="og:description" content="5:00 PM at the Stake Center, 57 Independence Avenue, North Ridge, PMB CT 209, Accra. Free admission — everyone is welcome." />
+  <meta property="og:image" content="https://www.churchofjesuschrist.org/imgs/7cf8e8b9e5a5a1f379d4e2c9bc2166f9c6007aca/full/1600%2C/0/default" />
+  <meta property="og:type" content="website" />
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Stake Christmas Music Festival — Sunday, December 20, 2026" />
+  <meta name="twitter:description" content="5:00 PM at the Stake Center, 57 Independence Avenue, North Ridge, Accra. Free admission." />
+  <meta name="twitter:image" content="https://www.churchofjesuschrist.org/imgs/7cf8e8b9e5a5a1f379d4e2c9bc2166f9c6007aca/full/1600%2C/0/default" />
+
+  <!-- Google Fonts: Montserrat (Headings/Badges) & Open Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & RESET
+       ========================================================================== */
+    :root {
+      --cream: #F6F2E7;
+      --cream-soft: #FAF7F0;
+      --crimson: #D11239;
+      --crimson-dark: #B00E2F;
+      --wine: #7A0A22;
+      --wine-mid: #9E0E2C;
+      --gold: #D4A838;
+      --gold-soft: rgba(212, 168, 56, 0.35);
+      --ink: #1E1E1E;
+      --muted: #57534E;
+      --white: #FFFFFF;
+      --hairline: #E6DFD0;
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+      --shadow-soft: 0 12px 32px -12px rgba(30, 30, 30, 0.08);
+      --shadow-card: 0 18px 40px -16px rgba(122, 10, 34, 0.14);
+      --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Open Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    ::selection {
+      background-color: var(--crimson);
+      color: var(--white);
+    }
+
+    /* Crisp Keyboard Accessibility Focus Indicators */
+    :focus-visible {
+      outline: 2.5px solid var(--crimson);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* Skip to Content Link */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 16px;
+      background: var(--crimson);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      z-index: 100;
+      transition: top 0.2s ease;
+    }
+
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    /* ==========================================================================
+       2. LAYOUT CONTAINER & GLOBAL OVERLAYS
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 32px;
+      }
+    }
+
+    /* Fixed Gold-to-Crimson Scroll Progress Bar */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--crimson) 60%, var(--wine) 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      z-index: 80;
+      pointer-events: none;
+    }
+
+    /* High-DPI Confetti Canvas Overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 70;
+    }
+
+    /* ==========================================================================
+       3. HEADER
+       ========================================================================== */
+    .site-header {
+      border-bottom: 1px solid var(--hairline);
+      background-color: rgba(246, 242, 231, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+    }
+
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .church-logo {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ltw-tag {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    @media (min-width: 540px) {
+      .ltw-tag {
+        display: inline-flex;
+      }
+    }
+
+    .date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--white);
+      border: 1px solid var(--hairline);
+      padding: 4px 6px 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .date-pill-month {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--crimson);
+    }
+
+    .date-pill-day {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--crimson);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION & FLOATING STARS
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      padding: 56px 0 44px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-section {
+        padding: 76px 0 56px;
+      }
+    }
+
+    .hero-content {
+      max-width: 760px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.25rem, 5.5vw, 3.55rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .hero-copy {
+      font-size: clamp(1rem, 1.8vw, 1.125rem);
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 26px;
+    }
+
+    .hero-meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--ink);
+      padding: 16px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .meta-dot {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    /* Quiet Minimal Live Countdown */
+    .countdown-strip {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 14px 28px;
+    }
+
+    .countdown-label {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .countdown-units {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-unit {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+
+    .countdown-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--crimson);
+      font-variant-numeric: tabular-nums;
+      display: inline-block;
+      transition: transform 0.25s var(--ease-editorial), opacity 0.25s ease;
+    }
+
+    .countdown-num.tick {
+      animation: countdownTick 0.35s var(--ease-editorial);
+    }
+
+    @keyframes countdownTick {
+      0% { opacity: 0.45; transform: translateY(-4px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .countdown-text {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Floating & Twinkling Gold Bethlehem Stars */
+    .star-accent {
+      position: absolute;
+      color: var(--gold);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .star-hero-1 {
+      top: 38px;
+      right: 6%;
+      width: 22px;
+      height: 22px;
+      animation: floatTwinkle 5.5s ease-in-out infinite;
+    }
+
+    .star-hero-2 {
+      top: 120px;
+      right: 16%;
+      width: 13px;
+      height: 13px;
+      opacity: 0.7;
+      animation: floatTwinkle 4.2s ease-in-out 1.1s infinite;
+    }
+
+    .star-hero-3 {
+      bottom: 42px;
+      right: 3%;
+      width: 16px;
+      height: 16px;
+      opacity: 0.8;
+      animation: floatTwinkle 6.4s ease-in-out 0.6s infinite;
+    }
+
+    @keyframes floatTwinkle {
+      0%, 100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.65; }
+      50% { transform: translateY(-9px) scale(1.16) rotate(12deg); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       5. ACCRA GHANA TEMPLE BANNER & CHRISTMAS LIGHTS DIPTYCH
+       ========================================================================== */
+    .media-section {
+      padding: 12px 0 52px;
+    }
+
+    .temple-figure {
+      margin: 0;
+    }
+
+    .temple-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1.5px solid var(--gold-soft);
+      background: linear-gradient(135deg, #2B1E1E 0%, #4A1822 100%);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .temple-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      animation: slowKenBurns 22s ease-in-out infinite alternate;
+      transition: transform 0.7s var(--ease-editorial);
+    }
+
+    .temple-frame:hover img {
+      transform: scale(1.045);
+    }
+
+    @keyframes slowKenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.05); }
+    }
+
+    .photo-caption {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .caption-dot {
+      color: var(--gold);
+      margin: 0 6px;
+    }
+
+    /* 2-Column Christmas Lights Diptych */
+    .diptych-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 680px) {
+      .diptych-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+    }
+
+    .diptych-card {
+      margin: 0;
+    }
+
+    .diptych-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+      background: linear-gradient(135deg, #2D181E 0%, #571222 100%);
+    }
+
+    .diptych-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s var(--ease-editorial);
+    }
+
+    .diptych-frame:hover img {
+      transform: scale(1.055);
+    }
+
+    /* Graceful Image Fallback State */
+    .img-fallback-state {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--cream);
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       6. WINE & CRIMSON GEOMETRIC INVITATION BANNER
+       ========================================================================== */
+    .banner-section {
+      padding: 20px 0 64px;
+    }
+
+    .invitation-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(115deg, var(--crimson) 0%, var(--wine-mid) 58%, var(--wine) 100%);
+      color: var(--white);
+      padding: 36px 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (min-width: 768px) {
+      .invitation-banner {
+        padding: 48px 52px;
+      }
+    }
+
+    /* Layered Diagonal Wine / Crimson / Cream / Gold Geometric Facets on RIGHT */
+    .banner-pattern {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 48%;
+      min-width: 240px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .banner-pattern svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .facet-breathe-1 {
+      transform-origin: 85% 50%;
+      animation: facetBreathe 7.5s ease-in-out infinite;
+    }
+
+    .facet-breathe-2 {
+      transform-origin: 90% 45%;
+      animation: facetBreathe 9s ease-in-out 1.2s infinite reverse;
+    }
+
+    @keyframes facetBreathe {
+      0%, 100% { opacity: 0.85; transform: translateX(0) scale(1); }
+      50% { opacity: 1; transform: translateX(-5px) scale(1.03); }
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 2;
+      max-width: 660px;
+    }
+
+    .banner-heading {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .banner-subtext {
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 26px;
+    }
+
+    .banner-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Shimmering Buttons */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid transparent;
+      transition: transform 0.25s var(--ease-editorial), background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.65s ease;
+      pointer-events: none;
+    }
+
+    .btn:hover::after {
+      left: 140%;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--crimson);
+    }
+
+    .btn-white:hover {
+      background: var(--cream-soft);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: var(--white);
+    }
+
+    .share-status {
+      margin-top: 14px;
+      min-height: 20px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #FDE6A8;
+    }
+
+    /* ==========================================================================
+       7. LIGHT THE WORLD QUOTES SECTION
+       ========================================================================== */
+    .section-block {
+      padding: 60px 0;
+      border-top: 1px solid var(--hairline);
+      position: relative;
+    }
+
+    .section-header {
+      margin-bottom: 34px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .section-subtitle {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .quotes-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .quotes-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .quote-card {
+      position: relative;
+      background: var(--white);
+      border: 1px solid var(--gold-soft);
+      border-radius: var(--radius-md);
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s var(--ease-editorial), box-shadow 0.35s var(--ease-editorial);
+    }
+
+    .quote-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .quote-card.featured {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: var(--white);
+    }
+
+    /* Crimson Speech-Bubble Tail */
+    .quote-card.featured::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 28px;
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 11px solid var(--crimson);
+    }
+
+    .quote-mark {
+      width: 18px;
+      height: 18px;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .quote-text {
+      font-size: 1rem;
+      line-height: 1.65;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .quote-source {
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.74rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .quote-card.featured .quote-source {
+      border-top-color: rgba(255, 255, 255, 0.22);
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* ==========================================================================
+       8. NEW HERE? PROGRAM INFO & VISITOR GUIDE (2x2 GRID)
+       ========================================================================== */
+    .visitor-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 720px) {
+      .visitor-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 26px;
+      }
+    }
+
+    .visitor-card {
+      background: var(--cream-soft);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 26px;
+      transition: border-color 0.25s ease, transform 0.25s var(--ease-editorial);
+    }
+
+    .visitor-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .visitor-card-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 10px;
+    }
+
+    .visitor-card-body {
+      font-size: 0.94rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .visitor-links {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .text-link {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--crimson);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .text-link:hover {
+      border-bottom-color: var(--crimson);
+    }
+
+    /* ==========================================================================
+       9. CRIMSON ANCHOR FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--crimson);
+      color: var(--white);
+      margin-top: 28px;
+      padding: 40px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (min-width: 720px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-logo-badge {
+      background: var(--white);
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .footer-logo-badge img {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .footer-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .footer-address {
+      font-size: 0.84rem;
+      color: rgba(255, 255, 255, 0.86);
+      margin-top: 2px;
+    }
+
+    .footer-meta {
+      text-align: left;
+      font-size: 0.84rem;
+    }
+
+    @media (min-width: 720px) {
+      .footer-meta {
+        text-align: right;
+      }
+    }
+
+    .footer-link {
+      font-family: var(--font-display);
+      font-weight: 600;
+      color: var(--white);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+      padding-bottom: 2px;
+    }
+
+    .footer-link:hover {
+      border-bottom-color: var(--white);
+    }
+
+    .footer-copy {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    /* ==========================================================================
+       10. DISCREET FLOATING "SPARKLE / REPLAY CONFETTI" PILL
+       ========================================================================== */
+    .confetti-replay-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--white);
+      color: var(--ink);
+      border: 1px solid var(--gold-soft);
+      border-radius: var(--radius-pill);
+      padding: 9px 15px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.76rem;
+      box-shadow: 0 10px 24px -8px rgba(30, 30, 30, 0.18);
+      transition: transform 0.25s var(--ease-editorial), border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .confetti-replay-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--crimson);
+      color: var(--crimson);
+    }
+
+    .confetti-replay-btn svg {
+      width: 15px;
+      height: 15px;
+      color: var(--gold);
+    }
+
+    /* ==========================================================================
+       11. CSS REVEAL FALLBACK & REDUCED MOTION ACCESSIBILITY
+       ========================================================================== */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-animate .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ease-editorial), transform 0.65s var(--ease-editorial);
+    }
+
+    .js-animate .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      #confetti-canvas,
+      .confetti-replay-btn {
+        display: none !important;
+      }
+      .js-animate .reveal-item {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip to Content Link for Keyboard Users -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Gold-to-Crimson Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- High-DPI Confetti Canvas -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-logo-wrap hero-stagger">
+        <img
+          src="https://www.churchofjesuschrist.org/imgs/0fd2691a8a019111765601085628ed5183d2c812/full/200%2C/0/default"
+          alt="The Church of Jesus Christ of Latter-day Saints"
+          class="church-logo"
+          width="140"
+          height="38"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
+        />
+        <span style="display:none; font-family: var(--font-display); font-weight: 800; font-size: 0.9rem; color: var(--ink);">
+          Accra Stake
+        </span>
+      </div>
+
+      <div class="header-right hero-stagger">
+        <span class="ltw-tag">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color: var(--gold);" aria-hidden="true">
+            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+          </svg>
+          Light the World
+        </span>
+
+        <div class="date-pill" aria-label="December 20">
+          <span class="date-pill-month">DEC</span>
+          <span class="date-pill-day">20</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="container" style="position: relative;">
+        <!-- Floating & Twinkling Gold Bethlehem Stars -->
+        <svg class="star-accent star-hero-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+        </svg>
+        <svg class="star-accent star-hero-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+        </svg>
+        <svg class="star-accent star-hero-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+        </svg>
+
+        <div class="hero-content">
+          <p class="hero-eyebrow hero-stagger">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="color: var(--gold);" aria-hidden="true">
+              <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+            </svg>
+            Light the World &middot; Accra
+          </p>
+
+          <h1 id="hero-title" class="hero-title hero-stagger">
+            Stake Christmas Music Festival
+          </h1>
+
+          <p class="hero-copy hero-stagger">
+            We remind members that the Stake Christmas Music Festival will be held on Sunday, December 20, 2026, at 5:00 PM at the Stake center. Everyone is encouraged to participate in this special Christmas celebration.
+          </p>
+
+          <div class="hero-meta-line hero-stagger">
+            <span>Sunday, December 20, 2026</span>
+            <span class="meta-dot" aria-hidden="true">&middot;</span>
+            <span>5:00 PM</span>
+            <span class="meta-dot" aria-hidden="true">&middot;</span>
+            <span>57 Independence Avenue, North Ridge, PMB CT 209, Accra</span>
+          </div>
+
+          <!-- Quiet Minimal Live Countdown to 2026-12-20T17:00:00Z -->
+          <div class="countdown-strip hero-stagger" aria-live="polite" aria-label="Countdown to the Stake Christmas Music Festival">
+            <span class="countdown-label" id="countdown-heading">Begins in</span>
+            <div class="countdown-units" id="countdown-units">
+              <div class="countdown-unit">
+                <span class="countdown-num" id="cd-days">--</span>
+                <span class="countdown-text">days</span>
+              </div>
+              <div class="countdown-unit">
+                <span class="countdown-num" id="cd-hours">--</span>
+                <span class="countdown-text">hours</span>
+              </div>
+              <div class="countdown-unit">
+                <span class="countdown-num" id="cd-minutes">--</span>
+                <span class="countdown-text">min</span>
+              </div>
+              <div class="countdown-unit">
+                <span class="countdown-num" id="cd-seconds">--</span>
+                <span class="countdown-text">sec</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCRA GHANA TEMPLE BANNER & CHRISTMAS LIGHTS DIPTYCH -->
+    <section class="media-section" aria-label="Accra Ghana Temple and Christmas Lights">
+      <div class="container">
+        <!-- Primary 16:9 Accra Ghana Temple Banner -->
+        <figure class="temple-figure reveal-item">
+          <div class="temple-frame">
+            <img
+              src="https://www.churchofjesuschrist.org/imgs/7cf8e8b9e5a5a1f379d4e2c9bc2166f9c6007aca/full/1600%2C/0/default"
+              alt="Accra Ghana Temple illuminated during the Christmas season"
+              loading="eager"
+              onerror="this.parentElement.classList.add('img-fallback-state'); this.outerHTML='<span>Accra Ghana Temple &middot; Christmas Season</span>';"
+            />
+          </div>
+          <figcaption class="photo-caption">
+            <span>Accra Ghana Temple <span class="caption-dot">&middot;</span> Christmas Season</span>
+            <span>Independence Avenue, Accra</span>
+          </figcaption>
+        </figure>
+
+        <!-- 2-Column Christmas Lights Diptych -->
+        <div class="diptych-grid">
+          <figure class="diptych-card reveal-item">
+            <div class="diptych-frame">
+              <img
+                src="https://www.thechurchnews.com/resizer/v2/BLQWYFUBZFEB7IB3APPMJXH47Y.jpg?auth=45d612b75585455b5af68b80a018c2acc01951f284d0a0dca43adb4adaad2892&focal=0%2C0&width=1600&height=1066"
+                alt="Festive Christmas lights glowing warmly at night"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('img-fallback-state'); this.outerHTML='<span>Christmas Lights &middot; Light the World</span>';"
+              />
+            </div>
+            <figcaption class="photo-caption">
+              <span>Evening Lights of the Season</span>
+            </figcaption>
+          </figure>
+
+          <figure class="diptych-card reveal-item">
+            <div class="diptych-frame">
+              <img
+                src="https://www.thechurchnews.com/resizer/v2/2CY6EZUHPZDFDDKE3VSC524F5Q.jpg?auth=c5583303ab50bdece5cb50183b918e5572c2743079988251885ec78b92449e42&focal=0%2C0&width=1600&height=900"
+                alt="Warm Christmas light displays celebrating the birth of Jesus Christ"
+                loading="lazy"
+                onerror="this.parentElement.classList.add('img-fallback-state'); this.outerHTML='<span>Celebrating the Light of Christ</span>';"
+              />
+            </div>
+            <figcaption class="photo-caption">
+              <span>Celebrating the Light of Christ</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- WINE & CRIMSON GEOMETRIC INVITATION BANNER -->
+    <section class="banner-section" aria-labelledby="invitation-heading">
+      <div class="container">
+        <div class="invitation-banner reveal-item">
+          <!-- Layered Diagonal Wine / Crimson / Cream / Gold Geometric Pattern on Right -->
+          <div class="banner-pattern" aria-hidden="true">
+            <svg viewBox="0 0 420 260" preserveAspectRatio="none" fill="none">
+              <polygon class="facet-breathe-1" points="160,0 420,0 420,260 60,260" fill="#7A0A22" fill-opacity="0.55" />
+              <polygon class="facet-breathe-2" points="235,0 420,0 420,260 155,260" fill="#9E0E2C" fill-opacity="0.65" />
+              <polygon class="facet-breathe-1" points="300,0 420,0 420,260 225,260" fill="#F6F2E7" fill-opacity="0.14" />
+              <polygon class="facet-breathe-2" points="350,0 420,0 420,260 295,260" fill="#D4A838" fill-opacity="0.22" />
+              <polygon points="388,0 420,0 420,260 355,260" fill="#FFFFFF" fill-opacity="0.16" />
+            </svg>
+          </div>
+
+          <div class="banner-content">
+            <h2 id="invitation-heading" class="banner-heading">
+              Join Us for an Evening of Sacred Christmas Music
+            </h2>
+            <p class="banner-subtext">
+              Free admission &middot; Invite family, neighbors, and friends.
+            </p>
+
+            <div class="banner-actions">
+              <!-- 1. Add to Calendar (.ics) -->
+              <button type="button" id="btn-calendar" class="btn btn-white">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                Add to Calendar (.ics)
+              </button>
+
+              <!-- 2. Native Share with Clipboard Fallback -->
+              <button type="button" id="btn-share" class="btn btn-outline-light">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"></circle>
+                  <circle cx="6" cy="12" r="3"></circle>
+                  <circle cx="18" cy="19" r="3"></circle>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                </svg>
+                Share Invitation
+              </button>
+
+              <!-- 3. Share on WhatsApp -->
+              <a
+                href="https://wa.me/?text=You%20are%20warmly%20invited%20to%20the%20Stake%20Christmas%20Music%20Festival!%0A%0ADate%3A%20Sunday%2C%20December%2020%2C%202026%0ATime%3A%205%3A00%20PM%0AVenue%3A%20Stake%20Center%2C%2057%20Independence%20Avenue%2C%20North%20Ridge%2C%20PMB%20CT%20209%2C%20Accra%0A%0AFree%20admission%20%E2%80%94%20everyone%20is%20welcome."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline-light"
+              >
+                Share on WhatsApp
+              </a>
+            </div>
+
+            <p id="share-status" class="share-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIGHT THE WORLD QUOTES SECTION -->
+    <section class="section-block" aria-labelledby="quotes-title">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <div>
+            <h2 id="quotes-title" class="section-title">Light the World</h2>
+            <p class="section-subtitle">Sacred reflections for the Christmas season.</p>
+          </div>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="color: var(--gold); flex-shrink: 0;" aria-hidden="true">
+            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+          </svg>
+        </div>
+
+        <div class="quotes-grid">
+          <!-- Featured Crimson Speech-Bubble Quote -->
+          <article class="quote-card featured reveal-item">
+            <div>
+              <svg class="quote-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+              </svg>
+              <blockquote class="quote-text">
+                “I am the light of the world: he that followeth me shall not walk in darkness, but shall have the light of life.”
+              </blockquote>
+            </div>
+            <p class="quote-source">John 8:12</p>
+          </article>
+
+          <!-- Quote Card 2 -->
+          <article class="quote-card reveal-item">
+            <div>
+              <svg class="quote-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+              </svg>
+              <blockquote class="quote-text">
+                “Glory to God in the highest, and on earth peace, good will toward men.”
+              </blockquote>
+            </div>
+            <p class="quote-source">Luke 2:14</p>
+          </article>
+
+          <!-- Quote Card 3 -->
+          <article class="quote-card reveal-item">
+            <div>
+              <svg class="quote-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+              </svg>
+              <blockquote class="quote-text">
+                “Share the light of Christ this season—invite a friend, lift a heart, and rejoice together in song.”
+              </blockquote>
+            </div>
+            <p class="quote-source">Light the World &middot; Accra Stake</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW HERE? PROGRAM INFO & VISITOR GUIDE -->
+    <section class="section-block" aria-labelledby="visitor-title">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <div>
+            <h2 id="visitor-title" class="section-title">New Here? Program Info &amp; Visitor Guide</h2>
+            <p class="section-subtitle">Everything new members and guests need for a welcoming evening.</p>
+          </div>
+        </div>
+
+        <div class="visitor-grid">
+          <!-- 1. Venue & Directions -->
+          <div class="visitor-card reveal-item">
+            <h3 class="visitor-card-title">Venue &amp; Directions</h3>
+            <p class="visitor-card-body">
+              Stake Center, 57 Independence Avenue, North Ridge, PMB CT 209, Accra. Centrally located along Independence Avenue with easy access for families and guests.
+            </p>
+            <div class="visitor-links">
+              <a
+                href="https://maps.google.com/?q=57+Independence+Avenue,+North+Ridge,+Accra"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+              >
+                Open in Google Maps &rarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- 2. What to Expect -->
+          <div class="visitor-card reveal-item">
+            <h3 class="visitor-card-title">What to Expect</h3>
+            <p class="visitor-card-body">
+              An uplifting evening of Christmas hymns, ward choir performances, and sacred reflections celebrating the birth of Jesus Christ. Free and open to all.
+            </p>
+          </div>
+
+          <!-- 3. Arrival & Attire -->
+          <div class="visitor-card reveal-item">
+            <h3 class="visitor-card-title">Arrival &amp; Attire</h3>
+            <p class="visitor-card-body">
+              Doors open at 4:30 PM; program begins promptly at 5:00 PM. Come comfortably—Sunday dress or smart casual are both welcome.
+            </p>
+          </div>
+
+          <!-- 4. Program Info & Connect -->
+          <div class="visitor-card reveal-item">
+            <h3 class="visitor-card-title">Program Info &amp; Connect</h3>
+            <p class="visitor-card-body">
+              Printed programs and greeters are available at the Welcome Desk in the foyer. Visit the Africa West Area site for regional Church info or share an invite via WhatsApp.
+            </p>
+            <div class="visitor-links">
+              <a
+                href="https://africawest.churchofjesuschrist.org"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+              >
+                africawest.churchofjesuschrist.org &rarr;
+              </a>
+              <a
+                href="https://wa.me/?text=Join%20us%20for%20the%20Stake%20Christmas%20Music%20Festival%20on%20Sunday%2C%20December%2020%2C%202026%20at%205%3A00%20PM%20at%2057%20Independence%20Avenue%2C%20North%20Ridge%2C%20Accra."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link"
+              >
+                Invite via WhatsApp &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CRIMSON ANCHOR FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo-badge">
+          <img
+            src="https://www.churchofjesuschrist.org/imgs/0fd2691a8a019111765601085628ed5183d2c812/full/200%2C/0/default"
+            alt="The Church of Jesus Christ of Latter-day Saints"
+            width="126"
+            height="34"
+            onerror="this.parentElement.style.display='none';"
+          />
+        </div>
+        <div>
+          <p class="footer-title">Stake Christmas Music Festival</p>
+          <p class="footer-address">57 Independence Avenue, North Ridge, PMB CT 209, Accra</p>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <a
+          href="https://africawest.churchofjesuschrist.org"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >
+          africawest.churchofjesuschrist.org
+        </a>
+        <p class="footer-copy">&copy; 2026 Stake Christmas Music Festival &middot; Accra, Ghana</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Discreet Floating "Sparkle / Replay Confetti" Pill -->
+  <button type="button" id="btn-replay-confetti" class="confetti-replay-btn" aria-label="Replay festive confetti">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+    </svg>
+    Sparkle
+  </button>
+
+  <!-- ========================================================================
+       SCRIPT 1: HIGH-DPI CONFETTI ENGINE, COUNTDOWN, .ICS & NATIVE SHARE
+       ======================================================================== -->
+  <script>
+    (function () {
+      const prefersReducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ----------------------------------------------------------------------
+         A. HIGH-DPI CANVAS CONFETTI ENGINE
+         ---------------------------------------------------------------------- */
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas ? canvas.getContext('2d') : null;
+      const COLORS = ['#D4A838', '#D11239', '#7A0A22', '#FFFFFF', '#F4C2CD'];
+      const SHAPES = ['rect', 'ribbon', 'dot', 'star'];
+
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let vw = window.innerWidth;
+      let vh = window.innerHeight;
+      let burstParticles = [];
+      let ambientParticles = [];
+      let rafId = null;
+
+      function resizeCanvas() {
+        if (!canvas || !ctx) return;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        vw = window.innerWidth;
+        vh = window.innerHeight;
+        canvas.width = Math.floor(vw * dpr);
+        canvas.height = Math.floor(vh * dpr);
+        canvas.style.width = vw + 'px';
+        canvas.style.height = vh + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawFourPointStar(context, size) {
+        context.beginPath();
+        for (let i = 0; i < 8; i++) {
+          const r = i % 2 === 0 ? size : size * 0.34;
+          const angle = (i * Math.PI) / 4;
+          const x = Math.cos(angle) * r;
+          const y = Math.sin(angle) * r;
+          if (i === 0) context.moveTo(x, y);
+          else context.lineTo(x, y);
+        }
+        context.closePath();
+        context.fill();
+      }
+
+      // Dual corner opening burst or custom origin pop
+      function fireBurst(originX, originY, angleMin, angleMax, count) {
+        if (prefersReducedMotion || !ctx) return;
+        for (let i = 0; i < count; i++) {
+          const angle = angleMin + Math.random() * (angleMax - angleMin);
+          const speed = 5.5 + Math.random() * 8.5;
+          burstParticles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            gravity: 0.14 + Math.random() * 0.08,
+            drag: 0.985,
+            swayPhase: Math.random() * Math.PI * 2,
+            swaySpeed: 0.04 + Math.random() * 0.05,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.14,
+            tilt: Math.random() * Math.PI,
+            vTilt: 0.06 + Math.random() * 0.08,
+            w: 6 + Math.random() * 6,
+            h: 3.5 + Math.random() * 4.5,
+            shape: SHAPES[Math.floor(Math.random() * SHAPES.length)],
+            color: COLORS[Math.floor(Math.random() * COLORS.length)],
+            alpha: 1,
+            decay: 0.0045 + Math.random() * 0.004,
+          });
+        }
+      }
+
+      function fireOpeningCelebration() {
+        const countPerSide = vw < 640 ? 34 : 52;
+        // Upper-left shower shooting down-right
+        fireBurst(0, vh * 0.12, -0.35, 0.55, countPerSide);
+        // Upper-right shower shooting down-left
+        fireBurst(vw, vh * 0.12, Math.PI - 0.55, Math.PI + 0.35, countPerSide);
+      }
+
+      function fireInteractivePop(clientX, clientY) {
+        const x = typeof clientX === 'number' ? clientX : vw * 0.5;
+        const y = typeof clientY === 'number' ? clientY : vh * 0.55;
+        fireBurst(x, y, -Math.PI * 0.9, -Math.PI * 0.1, vw < 640 ? 28 : 44);
+      }
+
+      function initAmbientDrift() {
+        if (prefersReducedMotion || !ctx) return;
+        const count = vw < 640 ? 14 : 22;
+        ambientParticles = [];
+        for (let i = 0; i < count; i++) {
+          ambientParticles.push(createAmbientParticle(Math.random() * vh));
+        }
+      }
+
+      function createAmbientParticle(startY) {
+        const isStar = Math.random() < 0.45;
+        return {
+          x: Math.random() * vw,
+          y: typeof startY === 'number' ? startY : -14,
+          vy: 0.35 + Math.random() * 0.55,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.012 + Math.random() * 0.016,
+          swayAmp: 0.35 + Math.random() * 0.45,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.025,
+          size: isStar ? 3.5 + Math.random() * 3.5 : 3 + Math.random() * 3.5,
+          shape: isStar ? 'star' : (Math.random() < 0.5 ? 'dot' : 'rect'),
+          color: isStar ? '#D4A838' : (Math.random() < 0.5 ? '#D4A838' : '#F4C2CD'),
+          alpha: 0.28 + Math.random() * 0.32,
+        };
+      }
+
+      function renderConfetti() {
+        if (!ctx) return;
+        ctx.clearRect(0, 0, vw, vh);
+
+        // 1. Update & Draw Ambient Shimmer/Drift
+        for (let i = 0; i < ambientParticles.length; i++) {
+          const a = ambientParticles[i];
+          a.y += a.vy;
+          a.swayPhase += a.swaySpeed;
+          a.x += Math.sin(a.swayPhase) * a.swayAmp;
+          a.rot += a.vRot;
+
+          if (a.y > vh + 16) {
+            ambientParticles[i] = createAmbientParticle(-14);
+            continue;
+          }
+
+          ctx.save();
+          ctx.translate(a.x, a.y);
+          ctx.rotate(a.rot);
+          ctx.globalAlpha = a.alpha;
+          ctx.fillStyle = a.color;
+
+          if (a.shape === 'star') {
+            drawFourPointStar(ctx, a.size);
+          } else if (a.shape === 'dot') {
+            ctx.beginPath();
+            ctx.arc(0, 0, a.size * 0.5, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.fillRect(-a.size / 2, -a.size / 3, a.size, a.size * 0.6);
+          }
+          ctx.restore();
+        }
+
+        // 2. Update & Draw Active Burst Particles
+        for (let i = burstParticles.length - 1; i >= 0; i--) {
+          const p = burstParticles[i];
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.swayPhase += p.swaySpeed;
+          p.x += p.vx + Math.sin(p.swayPhase) * 0.55;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          p.tilt += p.vTilt;
+
+          if (p.y > vh * 0.55) {
+            p.alpha -= p.decay * 1.8;
+          } else {
+            p.alpha -= p.decay * 0.4;
+          }
+
+          if (p.alpha <= 0 || p.y > vh + 30) {
+            burstParticles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+
+          const scaleY = Math.max(0.22, Math.abs(Math.cos(p.tilt)));
+          if (p.shape === 'star') {
+            drawFourPointStar(ctx, p.w * 0.6);
+          } else if (p.shape === 'dot') {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.h * 0.65, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.shape === 'ribbon') {
+            ctx.fillRect(-p.w * 0.75, (-p.h * 0.3) * scaleY, p.w * 1.5, p.h * 0.6 * scaleY);
+          } else {
+            ctx.fillRect(-p.w / 2, (-p.h / 2) * scaleY, p.w, p.h * scaleY);
+          }
+          ctx.restore();
+        }
+
+        rafId = requestAnimationFrame(renderConfetti);
+      }
+
+      if (!prefersReducedMotion && canvas && ctx) {
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('load', function () {
+          resizeCanvas();
+          initAmbientDrift();
+          fireOpeningCelebration();
+          if (!rafId) renderConfetti();
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         B. LIVE COUNTDOWN TO SUNDAY, DECEMBER 20, 2026 17:00:00Z
+         ---------------------------------------------------------------------- */
+      const targetTime = Date.parse('2026-12-20T17:00:00Z');
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMinutes = document.getElementById('cd-minutes');
+      const elSeconds = document.getElementById('cd-seconds');
+      const elHeading = document.getElementById('countdown-heading');
+      const elUnits = document.getElementById('countdown-units');
+
+      function updateDigit(el, value) {
+        if (!el) return;
+        const formatted = String(value).padStart(2, '0');
+        if (el.textContent !== formatted) {
+          el.textContent = formatted;
+          if (!prefersReducedMotion) {
+            el.classList.remove('tick');
+            void el.offsetWidth;
+            el.classList.add('tick');
+          }
+        }
+      }
+
+      function updateCountdown() {
+        const diff = targetTime - Date.now();
+        if (diff <= 0) {
+          if (elHeading) elHeading.textContent = 'The Festival Has Begun';
+          if (elUnits) elUnits.style.display = 'none';
+          return;
+        }
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        updateDigit(elDays, days);
+        updateDigit(elHours, hours);
+        updateDigit(elMinutes, minutes);
+        updateDigit(elSeconds, seconds);
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* ----------------------------------------------------------------------
+         C. DOWNLOADABLE .ICS CALENDAR INVITATION (UTC)
+         ---------------------------------------------------------------------- */
+      const btnCalendar = document.getElementById('btn-calendar');
+      const shareStatus = document.getElementById('share-status');
+
+      function showStatus(message) {
+        if (!shareStatus) return;
+        shareStatus.textContent = message;
+        clearTimeout(showStatus._timer);
+        showStatus._timer = setTimeout(function () {
+          shareStatus.textContent = '';
+        }, 4500);
+      }
+
+      if (btnCalendar) {
+        btnCalendar.addEventListener('click', function (e) {
+          const icsContent = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Accra Stake//Stake Christmas Music Festival//EN',
+            'CALSCALE:GREGORIAN',
+            'METHOD:PUBLISH',
+            'BEGIN:VEVENT',
+            'UID:stake-christmas-music-festival-2026@accrastake',
+            'DTSTAMP:20261209T110000Z',
+            'DTSTART:20261220T170000Z',
+            'DTEND:20261220T190000Z',
+            'SUMMARY:Stake Christmas Music Festival',
+            'DESCRIPTION:We remind members that the Stake Christmas Music Festival will be held on Sunday, December 20, 2026, at 5:00 PM at the Stake center. Free admission — everyone is welcome.',
+            'LOCATION:Stake Center, 57 Independence Avenue, North Ridge, PMB CT 209, Accra',
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+
+          try {
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'Stake-Christmas-Music-Festival-2026.ics';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showStatus('Calendar invitation (.ics) downloaded.');
+          } catch (err) {
+            showStatus('Unable to download calendar file on this browser.');
+          }
+
+          fireInteractivePop(e.clientX, e.clientY);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         D. NATIVE SHARE WITH CLIPBOARD FALLBACK
+         ---------------------------------------------------------------------- */
+      const btnShare = document.getElementById('btn-share');
+      const shareText =
+        'Stake Christmas Music Festival — Sunday, December 20, 2026 at 5:00 PM at the Stake Center, 57 Independence Avenue, North Ridge, PMB CT 209, Accra. Free admission — everyone is welcome.';
+
+      function copyFallback(text) {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        let copied = false;
+        try {
+          copied = document.execCommand('copy');
+        } catch (err) {
+          copied = false;
+        }
+        document.body.removeChild(textarea);
+        return copied;
+      }
+
+      if (btnShare) {
+        btnShare.addEventListener('click', async function (e) {
+          fireInteractivePop(e.clientX, e.clientY);
+
+          const shareData = {
+            title: 'Stake Christmas Music Festival',
+            text: shareText,
+            url: window.location.href
+          };
+
+          if (navigator.share) {
+            try {
+              await navigator.share(shareData);
+              showStatus('Invitation shared. Thank you for spreading the light!');
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+
+          const fullCopy = shareText + ' ' + window.location.href;
+          if (copyFallback(fullCopy)) {
+            showStatus('Invitation details copied to clipboard.');
+          } else {
+            showStatus('Use the WhatsApp button to share this invitation.');
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         E. FLOATING "SPARKLE / REPLAY CONFETTI" BUTTON
+         ---------------------------------------------------------------------- */
+      const btnReplay = document.getElementById('btn-replay-confetti');
+      if (btnReplay) {
+        btnReplay.addEventListener('click', function () {
+          fireOpeningCelebration();
+        });
+      }
+    })();
+  </script>
+
+  <!-- ========================================================================
+       SCRIPT 2: MOTION ANIMATIONS WITH GRACEFUL INTERSECTIONOBSERVER FALLBACK
+       ======================================================================== -->
+  <script type="module">
+    const prefersReducedMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function initFallbackAnimations() {
+      if (prefersReducedMotion) return;
+
+      // Scroll progress bar fallback
+      const progressBar = document.getElementById('scroll-progress');
+      if (progressBar) {
+        const updateBar = () => {
+          const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+          const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+          progressBar.style.transform = `scaleX(${ratio})`;
+        };
+        window.addEventListener('scroll', updateBar, { passive: true });
+        updateBar();
+      }
+
+      // IntersectionObserver reveal fallback
+      document.documentElement.classList.add('js-animate');
+      const items = document.querySelectorAll('.reveal-item');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        items.forEach((el) => observer.observe(el));
+      } else {
+        items.forEach((el) => el.classList.add('is-visible'));
+      }
+    }
+
+    if (!prefersReducedMotion) {
+      import('https://cdn.jsdelivr.net/npm/motion@11/+esm')
+        .then(({ animate, stagger, inView, scroll }) => {
+          const easeOut = [0.22, 1, 0.36, 1];
+
+          // 1. Scroll Progress Bar
+          scroll(animate('#scroll-progress', { scaleX: [0, 1] }, { ease: 'linear' }));
+
+          // 2. Hero Staggered Spring Entrance
+          animate(
+            '.hero-stagger',
+            { opacity: [0, 1], y: [18, 0] },
+            { delay: stagger(0.08), duration: 0.7, easing: easeOut }
+          );
+
+          // 3. Scroll-Triggered Section Reveals
+          document.querySelectorAll('.reveal-item').forEach((el) => {
+            el.style.opacity = '0';
+            inView(
+              el,
+              () => {
+                animate(
+                  el,
+                  { opacity: [0, 1], y: [20, 0] },
+                  { duration: 0.65, easing: easeOut }
+                );
+              },
+              { amount: 0.14 }
+            );
+          });
+        })
+        .catch(() => {
+          // Graceful fallback if CDN is blocked or offline
+          initFallbackAnimations();
+        });
+    }
+  </script>
+</body>
+</html>
