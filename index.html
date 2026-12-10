@@ -11,11 +11,14 @@
   <link rel="icon" type="image/png" href="https://www.churchofjesuschrist.org/imgs/0fd2691a8a019111765601085628ed5183d2c812/full/200%2C/0/default">
   <link rel="apple-touch-icon" href="https://www.churchofjesuschrist.org/imgs/0fd2691a8a019111765601085628ed5183d2c812/full/200%2C/0/default" />
 
+  <!-- High-Priority Preload for Local Edge-Cached WebP Main Banner -->
+  <link rel="preload" as="image" href="./images/banner.webp" type="image/webp" fetchpriority="high" />
+
   <!-- Open Graph Metadata for WhatsApp & Social Media Share Previews -->
   <meta property="og:title" content="Christmas Music Festival — Accra Ghana Christiansborg Stake" />
   <meta property="og:description" content="Join us on Sunday, December 20, 2026 at 5:00 PM at the Christiansborg Stake Center (57 Independence Avenue, Accra). Bring your family and friends. All are welcome." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://lh3.googleusercontent.com/d/1n3RnpUjls8voJqaeYU7Nn8ANUD0fv1x4=w1200" />
+  <meta property="og:image" content="./images/banner.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="800" />
 
@@ -23,12 +26,48 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Christmas Music Festival — Accra Ghana Christiansborg Stake" />
   <meta name="twitter:description" content="Join us on Sunday, December 20, 2026 at 5:00 PM at the Christiansborg Stake Center (57 Independence Avenue, Accra). Bring your family and friends. All are welcome." />
-  <meta name="twitter:image" content="https://lh3.googleusercontent.com/d/1n3RnpUjls8voJqaeYU7Nn8ANUD0fv1x4=w1200" />
+  <meta name="twitter:image" content="./images/banner.jpg" />
 
   <!-- Google Fonts: Montserrat (700/800) & Open Sans (400/600) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Define image load & fallback handlers in <head> before <body> parses <img> tags -->
+  <script>
+    window.markFrameLoaded = function (imgEl) {
+      if (!imgEl) return;
+      var frame = imgEl.closest('.banner-frame, .diptych-frame');
+      if (frame) frame.classList.add('is-loaded');
+    };
+
+    window.handleLocalImageFallback = function (imgEl, captionText) {
+      if (!imgEl) return;
+      var stage = Number(imgEl.dataset.fallbackStage || '0');
+      var pictureEl = imgEl.closest('picture');
+
+      if (stage === 0 && imgEl.dataset.remoteFallback) {
+        imgEl.dataset.fallbackStage = '1';
+        if (pictureEl) {
+          pictureEl.querySelectorAll('source').forEach(function (srcEl) {
+            srcEl.remove();
+          });
+        }
+        imgEl.src = imgEl.dataset.remoteFallback;
+        return;
+      }
+
+      var frame = imgEl.closest('.banner-frame, .diptych-frame');
+      if (frame) {
+        frame.classList.add('is-loaded');
+        frame.innerHTML =
+          '<div class="img-fallback-box">' +
+          '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: #D4A838;" aria-hidden="true"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg>' +
+          '<span>' + captionText + '</span>' +
+          '</div>';
+      }
+    };
+  </script>
 
   <style>
     /* ==========================================================================
@@ -458,7 +497,7 @@
       border-radius: var(--radius-lg);
       overflow: hidden;
       border: 1.5px solid rgba(212, 168, 56, 0.45);
-      background: linear-gradient(135deg, var(--wine-deep) 0%, var(--wine) 100%);
+      background-color: #EDE6D6;
       box-shadow: var(--shadow-soft);
     }
 
@@ -468,13 +507,50 @@
       }
     }
 
+    /* Warm Cream Shimmer Skeleton While Local/Edge Image Decodes */
+    .banner-frame::before,
+    .diptych-frame::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, #EDE6D6 28%, #FAF7F0 50%, #EDE6D6 72%);
+      background-size: 200% 100%;
+      animation: creamShimmer 1.4s ease-in-out infinite;
+      transition: opacity 0.45s ease;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .banner-frame.is-loaded::before,
+    .diptych-frame.is-loaded::before {
+      opacity: 0;
+    }
+
+    @keyframes creamShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .banner-frame picture,
+    .diptych-frame picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
     .banner-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 35%;
+      opacity: 0;
       animation: subtleKenBurns 22s ease-in-out infinite alternate;
-      transition: transform 0.8s var(--ease-editorial);
+      transition: opacity 0.55s var(--ease-editorial), transform 0.8s var(--ease-editorial);
+    }
+
+    .banner-frame.is-loaded img,
+    .diptych-frame.is-loaded img {
+      opacity: 1;
     }
 
     .banner-frame:hover img {
@@ -503,6 +579,7 @@
       justify-content: space-between;
       gap: 6px 12px;
       pointer-events: none;
+      z-index: 2;
     }
 
     @media (min-width: 640px) {
@@ -543,7 +620,7 @@
       border-radius: var(--radius-md);
       overflow: hidden;
       border: 1px solid rgba(212, 168, 56, 0.42);
-      background: linear-gradient(135deg, var(--wine-deep) 0%, var(--wine) 100%);
+      background-color: #EDE6D6;
       box-shadow: var(--shadow-soft);
     }
 
@@ -551,7 +628,8 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.65s var(--ease-editorial);
+      opacity: 0;
+      transition: opacity 0.55s var(--ease-editorial), transform 0.65s var(--ease-editorial);
     }
 
     .diptych-frame:hover img {
@@ -585,6 +663,7 @@
       gap: 8px;
       padding: 24px;
       text-align: center;
+      background: linear-gradient(135deg, var(--wine-deep) 0%, var(--wine) 100%);
       color: var(--bg-cream);
       font-family: var(--font-display);
       font-weight: 700;
@@ -1261,17 +1340,23 @@
     <!-- FEATURED PHOTOGRAPHY (MAIN BANNER + TWO-IMAGE DIPTYCH ONLY) -->
     <section class="gallery-section" aria-label="Featured Festival Photography">
       <div class="container">
-        <!-- Main Wide Banner -->
+        <!-- Main Wide Banner (Local Edge-Cached WebP + Progressive JPEG + Safety Fallback) -->
         <figure class="banner-figure reveal-item">
-          <div class="banner-frame">
-            <img
-              src="https://lh3.googleusercontent.com/d/1n3RnpUjls8voJqaeYU7Nn8ANUD0fv1x4=w1600"
-              data-fallback-1="https://drive.google.com/thumbnail?id=1n3RnpUjls8voJqaeYU7Nn8ANUD0fv1x4&sz=w1600"
-              data-fallback-2="https://drive.google.com/uc?export=view&id=1n3RnpUjls8voJqaeYU7Nn8ANUD0fv1x4"
-              alt="Accra Ghana Christiansborg Stake Choir members in pink dresses and dark suits gathered in the chapel"
-              loading="eager"
-              onerror="handleDriveImageFallback(this, 'Accra Ghana Christiansborg Stake Choir · Preparing Hearts in Song')"
-            />
+          <div class="banner-frame" id="frame-banner">
+            <picture>
+              <source srcset="./images/banner.webp" type="image/webp" />
+              <img
+                src="./images/banner.jpg"
+                data-remote-fallback="https://lh3.googleusercontent.com/d/1n3RnpUjls8voJqaeYU7Nn8ANUD0fv1x4=w1200"
+                alt="Accra Ghana Christiansborg Stake Choir members in pink dresses and dark suits gathered in the chapel"
+                width="1200"
+                height="514"
+                fetchpriority="high"
+                decoding="async"
+                onload="markFrameLoaded(this)"
+                onerror="handleLocalImageFallback(this, 'Accra Ghana Christiansborg Stake Choir · Preparing Hearts in Song')"
+              />
+            </picture>
             <figcaption class="banner-overlay-caption">
               <span><span class="banner-overlay-star" aria-hidden="true">&#10022;</span>Accra Ghana Christiansborg Stake Choir &middot; Preparing Hearts in Song</span>
             </figcaption>
@@ -1282,16 +1367,22 @@
         <div class="diptych-grid">
           <!-- Left Photo: Cellist in Blue Suit Playing Cello -->
           <figure class="diptych-figure reveal-item">
-            <div class="diptych-frame">
-              <img
-                src="https://lh3.googleusercontent.com/d/1cI6RpDIAkYQQUnwOnpcUZl6J0Hjpvc1J=w1200"
-                data-fallback-1="https://drive.google.com/thumbnail?id=1cI6RpDIAkYQQUnwOnpcUZl6J0Hjpvc1J&sz=w1200"
-                data-fallback-2="https://drive.google.com/uc?export=view&id=1cI6RpDIAkYQQUnwOnpcUZl6J0Hjpvc1J"
-                alt="Cellist in a blue suit playing sacred string accompaniment"
-                class="img-cellist"
-                loading="lazy"
-                onerror="handleDriveImageFallback(this, 'Sacred String Accompaniment')"
-              />
+            <div class="diptych-frame" id="frame-cellist">
+              <picture>
+                <source srcset="./images/cellist.webp" type="image/webp" />
+                <img
+                  src="./images/cellist.jpg"
+                  data-remote-fallback="https://lh3.googleusercontent.com/d/1cI6RpDIAkYQQUnwOnpcUZl6J0Hjpvc1J=w800"
+                  alt="Cellist in a blue suit playing sacred string accompaniment"
+                  class="img-cellist"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                  onload="markFrameLoaded(this)"
+                  onerror="handleLocalImageFallback(this, 'Sacred String Accompaniment')"
+                />
+              </picture>
             </div>
             <figcaption class="diptych-caption">
               Sacred String Accompaniment
@@ -1300,16 +1391,22 @@
 
           <!-- Right Photo: Congregation Couple Seated in Chapel Pew -->
           <figure class="diptych-figure reveal-item">
-            <div class="diptych-frame">
-              <img
-                src="https://lh3.googleusercontent.com/d/1plDuPIkTYawmAf-iq1egxh1L0GFg7O7h=w1200"
-                data-fallback-1="https://drive.google.com/thumbnail?id=1plDuPIkTYawmAf-iq1egxh1L0GFg7O7h&sz=w1200"
-                data-fallback-2="https://drive.google.com/uc?export=view&id=1plDuPIkTYawmAf-iq1egxh1L0GFg7O7h"
-                alt="Smiling couple seated together in the chapel pew during worship"
-                class="img-congregation"
-                loading="lazy"
-                onerror="handleDriveImageFallback(this, 'Fellowship & Worship Together')"
-              />
+            <div class="diptych-frame" id="frame-congregation">
+              <picture>
+                <source srcset="./images/congregation.webp" type="image/webp" />
+                <img
+                  src="./images/congregation.jpg"
+                  data-remote-fallback="https://lh3.googleusercontent.com/d/1plDuPIkTYawmAf-iq1egxh1L0GFg7O7h=w800"
+                  alt="Smiling couple seated together in the chapel pew during worship"
+                  class="img-congregation"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                  onload="markFrameLoaded(this)"
+                  onerror="handleLocalImageFallback(this, 'Fellowship & Worship Together')"
+                />
+              </picture>
             </div>
             <figcaption class="diptych-caption">
               Fellowship &amp; Worship Together
@@ -1599,31 +1696,15 @@
   </button>
 
   <!-- ========================================================================
-       SCRIPT 1: DRIVE FALLBACKS, HIGH-DPI CONFETTI, COUNTDOWN, .ICS & SHARE
+       SCRIPT 1: LOCAL IMAGE REVEAL + SAFETY FALLBACK, CONFETTI, COUNTDOWN & SHARE
        ======================================================================== -->
   <script>
-    /* Multi-Stage Google Drive Image Fallback Handler */
-    function handleDriveImageFallback(imgEl, captionText) {
-      const stage = Number(imgEl.dataset.fallbackStage || '0');
-      if (stage === 0 && imgEl.dataset.fallback1) {
-        imgEl.dataset.fallbackStage = '1';
-        imgEl.src = imgEl.dataset.fallback1;
-        return;
+    /* Immediately Reveal Any Images Already Cached Before Script Execution */
+    document.querySelectorAll('.banner-frame img, .diptych-frame img').forEach(function (imgEl) {
+      if (imgEl.complete && imgEl.naturalWidth > 0 && window.markFrameLoaded) {
+        window.markFrameLoaded(imgEl);
       }
-      if (stage === 1 && imgEl.dataset.fallback2) {
-        imgEl.dataset.fallbackStage = '2';
-        imgEl.src = imgEl.dataset.fallback2;
-        return;
-      }
-      const wrapper = imgEl.parentElement;
-      if (wrapper) {
-        wrapper.innerHTML =
-          '<div class="img-fallback-box">' +
-          '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="color: #D4A838;" aria-hidden="true"><path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/></svg>' +
-          '<span>' + captionText + '</span>' +
-          '</div>';
-      }
-    }
+    });
 
     (function () {
       const prefersReducedMotion =
